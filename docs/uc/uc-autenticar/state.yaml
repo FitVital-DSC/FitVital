@@ -11,6 +11,9 @@ gates:
   base_projeto: aguardando_validacao
   testes: aguardando_validacao
   conferencia: aguardando_validacao
+  verificador_integrado: implementado
+  mutacoes: aguardando_validacao
+  browser_real: verificado
 fatias:
   - id: F01
     nome: rotas_e_telas_iniciais

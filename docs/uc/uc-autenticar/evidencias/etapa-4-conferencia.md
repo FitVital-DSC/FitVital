@@ -40,3 +40,20 @@ Foi obtida uma captura da tela de login em estado preenchido.
 - Console de navegador não foi instrumentado por um verificador separado.
 - O envio nativo não foi afirmado além da observação de permanência em `/login`.
 - Não foram verificados outros navegadores, telas estreitas, produção ou acessibilidade.
+
+## Verificador automatizado
+
+Foi criado `fitvital-frontend/scripts/verificar-navegador.mjs`.
+
+Resultado efetivo:
+
+- `pnpm verify:browser`: passou.
+- Rotas `/`, `/login`, `/dashboard` e `/unauthorized` confirmadas.
+- Envio permaneceu em `/login`.
+- Nenhum erro de console observado.
+
+Foi feita uma mutação proposital trocando a expectativa de `Dashboard` por `Dashboard quebrado`.
+
+Resultado efetivo: o Playwright atingiu timeout esperando o título errado e o comando terminou com código `1`.
+
+A expectativa foi restaurada e `pnpm verify:browser` voltou a passar.

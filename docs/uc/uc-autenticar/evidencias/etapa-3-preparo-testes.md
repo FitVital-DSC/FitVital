@@ -49,3 +49,10 @@ Resultado:
 - `pnpm install --frozen-lockfile`: código de saída `0`
 
 Registro: esta conferência não é TDD. Ela prova que o executor consegue acusar uma diferença em código que já existia.
+
+## Cobertura ampliada
+
+- Foram adicionados 9 testes no estado atual: 3 arquivos e 9 testes passaram.
+- `src/indexHtml.test.ts` confirma `lang="pt-BR"`.
+- `src/App.test.tsx` confirma que uma rota inexistente não cria uma tela conhecida.
+- `pnpm verify` reúne instalação pelo lockfile, lint, testes e build.
