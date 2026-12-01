@@ -1,0 +1,34 @@
+uc: uc-autenticar
+nome: Autenticar usuário
+arquetipo: autenticar
+status: planejada
+fonte: docs/Trabalhos/M1-proposta-arquitetura-academias.md até docs/Trabalhos/M6-Base Técnica Validada e Transição para o Primeiro Slice do Sistema.md
+gate_etapa_1: aguardando_validacao
+gates:
+  especificacao: proposta
+  adr: proposta
+  cobertura: proposta
+  base_projeto: aguardando_validacao
+  testes: aguardando_validacao
+  conferencia: aguardando_validacao
+  verificador_integrado: implementado
+  mutacoes: aguardando_validacao
+  browser_real: verificado
+fatias:
+  - id: F01
+    nome: rotas_e_telas_iniciais
+    estado: em_revisao
+  - id: F02
+    nome: formulario_sem_autenticacao
+    estado: em_revisao
+  - id: F03
+    nome: endereco_da_api_por_ambiente
+    estado: em_revisao
+pendencias:
+  - P1-codigo-do-uc
+  - P2-credenciais-do-aluno
+  - P3-endpoint-de-login
+  - P4-campos-resposta-redirecionamento
+  - P5-perfis-e-protecao-de-rotas
+github:
+  remote: nao_publicado
