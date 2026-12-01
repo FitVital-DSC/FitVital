@@ -68,4 +68,12 @@ describe('FitVital routes (F01)', () => {
     xhrSpy.mockRestore()
     vi.unstubAllGlobals()
   })
+
+  it('does not invent a page for an unknown route', () => {
+    abrirEm('/rota-inexistente')
+
+    expect(screen.queryByRole('heading', { name: 'Login' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Dashboard' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Acesso negado' })).not.toBeInTheDocument()
+  })
 })
