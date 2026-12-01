@@ -43,9 +43,9 @@ Foi obtida uma captura da tela de login em estado preenchido.
 
 ## Verificador automatizado
 
-Foi criado `fitvital-frontend/scripts/verificar-navegador.mjs`.
+Foi criado `fitvital-frontend/scripts/verificar-navegador.mjs`. O script inicia um servidor Vite temporário em uma porta disponível e o encerra ao terminar; não requer `pnpm dev` em outra janela.
 
-Resultado efetivo:
+Resultado efetivo, executado sem servidor previamente iniciado:
 
 - `pnpm verify:browser`: passou.
 - Rotas `/`, `/login`, `/dashboard` e `/unauthorized` confirmadas.

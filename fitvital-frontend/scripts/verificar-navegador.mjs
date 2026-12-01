@@ -1,7 +1,6 @@
 import { existsSync } from 'node:fs'
 import { chromium } from 'playwright'
-
-const baseUrl = process.env.VITE_VERIFY_URL ?? 'http://127.0.0.1:5173'
+import { createServer } from 'vite'
 
 function findChrome() {
   const candidates = [
@@ -28,6 +27,24 @@ try {
   console.error(String(error))
   process.exit(2)
 }
+
+const server = await createServer({
+  server: {
+    host: '127.0.0.1',
+    port: 0,
+    strictPort: true,
+  },
+})
+await server.listen()
+
+const address = server.httpServer.address()
+if (!address || typeof address === 'string') {
+  await server.close()
+  await browser.close()
+  throw new Error('Não foi possível obter o endereço do servidor Vite.')
+}
+
+const baseUrl = `http://127.0.0.1:${address.port}`
 const page = await browser.newPage()
 const consoleErrors = []
 page.on('console', (message) => {
@@ -70,5 +87,6 @@ try {
   console.log('- Login permaneceu em /login após envio')
   console.log('- Nenhum erro de console foi observado')
 } finally {
+  await server.close()
   await browser.close()
 }
